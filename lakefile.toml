@@ -1,0 +1,19 @@
+name = "erdos-142-m04-higher-order-frontier"
+version = "1.0.0"
+defaultTargets = ["M04Frontier", "VerifyAxioms", "Solution"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "M04Frontier"
+
+[[lean_lib]]
+name = "VerifyAxioms"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+title: "Erdős #142 Target M04 Higher-Order Frontier: All-Step Unipotent Nilgroups, Exact Step-3 BCH, All-Order Gowers Separation, Order-4 Partition-vs-Slice Rank, Conditioned Cubic Varieties, Jamison–Brouwer–Schrijver, and Universal All-k Gap-Slack Bounds in Zero-Mathlib Lean 4.36.0"
+message: "If you cite or reproduce these verified Lean 4.36.0 formalizations or the accompanying monograph, please use this metadata."
+type: software
+version: "1.0.0"
+date-released: "2026-12-22"
+license: Apache-2.0
+authors:
+  - family-names: Donahue
+    given-names: Alexander Stephen
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    affiliation: "Independent Researcher, Spokane, WA, USA"
+    email: "0_0@0thernes.art"
+repository-code: "https://github.com/0thernes/erdos-142-m04-higher-order-frontier"
+url: "https://0thernes.art"
+keywords:
+  - Erdos 142
+  - Szemeredi theorem
+  - Gowers uniformity norms
+  - nilpotent groups
+  - Baker-Campbell-Hausdorff
+  - partition rank
+  - slice rank
+  - Jamison-Brouwer-Schrijver
+  - Alon-Furedi
+  - Lean 4
+  - zero-Mathlib formalization

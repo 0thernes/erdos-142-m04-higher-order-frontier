@@ -1,0 +1,6 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages": [],
+ "name": "«erdos-142-m04-higher-order-frontier»",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

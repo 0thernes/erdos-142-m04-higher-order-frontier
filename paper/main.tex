@@ -1,0 +1,361 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx,placeins,xcolor}
+\usepackage{microtype}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!60!black]{hyperref}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_\do\.\do\-\do\/}
+\emergencystretch=3em
+\raggedbottom
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\prank}{\operatorname{prank}}
+\newcommand{\srank}{\operatorname{srank}}
+\newcommand{\code}[1]{{\footnotesize\nolinkurl{#1}}}
+
+\title[Higher-Order Szemer\'edi Obstructions \& Universal Gap-Slack Bounds (Target M04)]{Higher-Order Szemer\'edi Obstructions, Step-3 Nilpotent Geometry, Order-4 Rank Separation, and Universal Gap-Slack Bounds for Erd\H{o}s Problem~\#142 (Target~M04)}
+
+\author[A. S. Donahue]{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\urladdr{https://0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. Code and Lean~4.36.0 formalization: \url{https://github.com/0thernes/erdos-142-m04-higher-order-frontier}. Status: Not peer reviewed.}
+
+\subjclass[2020]{Primary 11B25; Secondary 05D10, 11B30, 15A69, 68V20}
+\keywords{Erd\H{o}s Problem 142, Szemer\'edi's theorem, Gowers uniformity norms, 3-step nilpotent groups, Baker--Campbell--Hausdorff formula, partition rank, slice rank, affine blocking sets, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+We establish a sovereign, zero-Mathlib Lean~4.36.0 formalization (\code{M04Frontier}, 7 modules, 7,235 lines, 367 declarations, 38 audited crown theorems) targeting the higher-order Szemer\'edi regime $k \ge 5$ (\textbf{Target M04}) of Erd\H{o}s Problem~\#142. Across seven self-contained modules verified by both Lean's kernel and independent \code{leanchecker --fresh} replay with zero \code{sorry}, zero \code{native_decide}, and strictly standard axioms \code{[propext, Classical.choice, Quot.sound]}, we prove:
+\begin{enumerate}
+\item \emph{3-Step and All-$s$ Nilpotent Geometry}: exact step-3 nilpotency and step-2 separation of $U_4(\Z)$, the exact integer-cleared step-3 Baker--Campbell--Hausdorff identity (scale $279936$), unconditional all-$s$ commutator filtration $[U^{(a)},U^{(b)}] \subseteq U^{(a+b)}$ and $s$-step nilpotency of $U_{s+1}(\Z)$ ($\forall s \ge 1$), safe-interior third/fourth discrete difference laws for cubic bracket polynomials, and Bourgain's regular nil-Bohr radius existence theorem;
+\item \emph{Gowers $U^4$ and All-Order Hierarchy}: unconditional all-order strict separation $\|f_d\|_{U^d}^{2^d} \le 1 - 2\cdot 2^{-d^2} < 1 = \|f_d\|_{U^{d+1}}^{2^{d+1}}$ over $\F_2^d$ ($\forall d \ge 1$), pure-kernel 4-level quartic separation on $\F_2^4$ ($U^2 < U^3 < U^4 < U^5 = 1$), exact constant-$1$ $U^3$ and M04 $U^4$ bilinear phase-graph additive energy inequalities, and $S_3$-symmetry of the third discrete phase derivative;
+\item \emph{Unbounded Order-4 Rank Separation}: $\prank_4(T_n) = 1 < n = \srank_4(T_n)$ for all primes $p$ and all $n \ge 1$ via constructive $\F_p$ Gaussian elimination, alongside strict monotone order-$d$ diagonal bias and 16-term quartic polarization;
+\item \emph{Conditioned Cubic--Quadratic Varieties}: concrete partition-rank-$R_3$ cubic elimination appending only $R_3+1$ linear and $R_3+1$ quadratic equations (severing the naive $3^{d_3}$ cascade, witnessed at $12$ vs.\ $324$ for $d_3 = 4$) and exact zero-float fiber pigeonhole density increment;
+\item \emph{All-Prime Blocking Sets and Finite-Field Caps}: constructive Combinatorial Nullstellensatz proofs of Alon--F\"uredi hyperplane covering, Jamison--Brouwer--Schrijver blocking sets ($|B| \ge n(p-1)+1$), exact all-prime $r_p(\F_p^2) = (p-1)^2$, all-dimension $r_p(\F_p^n) \le p^{n-2}(p-1)^2$, and exact caps $r_5(\F_5^2) = 16$, $r_7(\F_7^2) = 36$;
+\item \emph{Five-Tier M04 Rate Ladder and Reduction-Only 3-Killer Architecture}: exact integer-logarithm separation across Gowers (2001), Leng--Sah--Sawhney (2024), polylog, super-polylog, and quasipolynomial tiers, Rankin's $q \ge 3$ ceiling for $k=5$, and kernel-checked conditional 3-killer closure (\code{REDUCTION_ONLY}) with explicit non-vacuity and three adversarial necessity counterexamples;
+\item \emph{Universal All-$k$ Gap-Slack Residue Pigeonhole}: the exact non-asymptotic threshold $10e^2 + 11e + 9 \le 3k \Rightarrow r_k(k^2) \le k^2 - k - (e+1)$ (hence $r_k(k^2) \le k^2 - k - \Omega(\sqrt{k})$), pure-kernel certification of $k \in \{4,\dots,9\}$ (1,112 search nodes), complete all-$k \ge 4$ two-scale lift $r_k(N) \le N - \lfloor N/k \rfloor - (e+1)\lfloor N/k^2 \rfloor$, and the prime square-block sandwich $(p-1)^2 \le r_p(p^2) \le p^2 - p - 2$.
+\end{enumerate}
+\textbf{Epistemic Boundary:} Erd\H{o}s Problem~\#142 (\$10{,}000), integer $r_4(N)$ past Green--Tao (2017), and integer $r_k(N)$ ($k \ge 5$) past Leng--Sah--Sawhney (2024) all remain \emph{open worldwide}; this monograph does not claim to resolve them.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Epistemic Scope}
+
+Let $r_k(N)$ denote the maximum cardinality of a subset $A \subseteq \{0, 1, \dots, N-1\}$ containing no nontrivial $k$-term arithmetic progression ($k$-AP) $\{a, a+d, \dots, a+(k-1)d\}$ with $d > 0$. Erd\H{o}s and Tur\'an~\cite{ErdosTuran1936} conjectured $r_k(N) = o(N)$, established by Szemer\'edi~\cite{Szemeredi1975}. Erd\H{o}s Problem~\#142 (\$10{,}000 prize) asks for an asymptotic formula for $r_k(N)$ as $N \to \infty$ for each $k \ge 3$.
+
+Following Kelley--Meka~\cite{KelleyMeka2023} for $k=3$ ($r_3(N) \le N \exp(-c (\log N)^{1/12})$) and Green--Tao~\cite{GreenTao2017} for $k=4$ ($r_4(N) \le N (\log N)^{-c}$), the quantitative frontier for $k \ge 5$ (\textbf{Target M04}) stands at the Leng--Sah--Sawhney~\cite{LengSahSawhney2024} bound
+\[
+  r_k(N) \ll_k N \exp\!\bigl(-(\log\log N)^{c_k}\bigr),
+\]
+improving Gowers's doubly-logarithmic bound $N (\log\log N)^{-c_k}$~\cite{Gowers2001}. Reaching polylogarithmic or quasipolynomial bounds for $r_5(N)$ confronts three coupled higher-order obstructions that do not appear at $k \le 4$:
+\begin{itemize}
+\item \textbf{Killer A (Step-3 Nilpotent Geometry / $U^4$ Inverse):} 5-APs are controlled by the Gowers $U^4$ norm, whose inverse obstructions are 3-step nilsequences (archetyped by $U_4(\Z)$ and cubic bracket polynomials) rather than 2-step Heisenberg phases or quadratic forms.
+\item \textbf{Killer B (Regular Nil-Bohr Geometry / Non-Splitting Atoms):} Standard full-factor refinement of cubic polynomials over $\F_7^n$ triggers an exponential $3^{d_3}$ cascade in quadratic codimension unless severed by conditioned single-atom varieties, while over $\Z$ density increments must land on Bourgain-regular step-3 nil-Bohr sets.
+\item \textbf{Killer C (Order-4 Tensor Rank Divergence \& Cubic Equidistribution):} At order $4$, partition rank and slice rank separate unboundedly ($\prank_4 = 1$ vs.\ $\srank_4 = n$), breaking naive slice-rank reductions and demanding polynomial-loss degree-3 equidistribution.
+\end{itemize}
+
+\begin{remark}[Strict Epistemic Boundaries]
+To maintain unambiguous scientific integrity, we partition every theorem in this work into four explicit classes (mirrored in \code{CLAIMS.md}):
+\begin{enumerate}
+\item \textbf{Unconditional Machine-Checked Theorems:} Proved in Lean~4.36.0 with zero Mathlib, zero \code{sorry}, and standard axioms only (Sections~\ref{sec:nilgroups}--\ref{sec:jbs}, Section~\ref{sec:gapslack}, and the rate-ladder/Rankin theorems of Section~\ref{sec:regimes}).
+\item \textbf{Pure-Kernel Finite Certifications:} Discharged via \code{decide +kernel} (zero \code{native_decide}): 4-level $\F_2^4$ quartic Gowers separation, exact 2D caps $r_5(\F_5^2)=16$ and $r_7(\F_7^2)=36$, Trap~5 witness, and the 1,112-node $k \in \{4,\dots,9\}$ Gap-Slack DFS refutation.
+\item \textbf{\code{REDUCTION_ONLY} Conditional Closure:} Theorem~\ref{thm:3killer-iter}(1) proves that simultaneous instantiation of Killers~A, B, and~C implies quasipolynomial density decay; Theorem~\ref{thm:3killer-iter}(2) proves non-vacuity and individual necessity of all three killers. Killers~A, B, and~C are \emph{not} proved unconditionally over $\Z$ or $\F_7^n$.
+\item \textbf{Worldwide-Open Problems (Unresolved Here):} Erd\H{o}s Problem~\#142, beating Green--Tao~\cite{GreenTao2017} for integer $r_4(N)$, beating Leng--Sah--Sawhney~\cite{LengSahSawhney2024} for integer $r_k(N)$ ($k \ge 5$), and unconditional quasipolynomial $r_5(\F_7^n)$ all remain \emph{open worldwide}. Furthermore, the universal Gap-Slack bounds of Section~\ref{sec:gapslack} are exact non-asymptotic square-block / two-scale bounds ($O(1/k)$ density loss) and are never presented as $o(N)$ Szemer\'edi bounds.
+\end{enumerate}
+\end{remark}
+
+\FloatBarrier
+
+\section{3-Step and All-\texorpdfstring{$s$}{s} Nilpotent Geometry, Exact BCH, and Regular Nil-Bohr Shells}
+\label{sec:nilgroups}
+
+Module~1 (\code{M04Frontier.AllStepNilgroupsBCH}, 871 lines, 86 declarations) constructs exact integer unipotent matrix groups and their Lie algebras without external algebra libraries.
+
+\begin{definition}
+Let $U_4(\Z)$ (\code{Unitri4}) be the group of $4 \times 4$ upper unitriangular integer matrices with group commutator $[g,h] = g h g^{-1} h^{-1}$, and let $\mathfrak{u}_4(\Z)$ (\code{Lie4}) be the strictly upper-triangular Lie algebra with bracket $[X,Y] = XY - YX$. More generally, for $m \ge 1$ and $a \ge 1$, define the $a$-th lower central filtration layer $U_m^{(a)} \subseteq \mathrm{Mat}_m(\Z)$ (\code{InFiltration m a A}) by $A_{ii} = 1$, $A_{ij} = 0$ for $i > j$, and $A_{ij} = 0$ for $0 < j - i < a$.
+\end{definition}
+
+\begin{theorem}[Step-3 Nilpotency, Exact BCH, and All-$s$ Filtration]
+\label{thm:nilgroups}
+The following hold unconditionally over $\Z$:
+\begin{enumerate}
+\item (\code{Unitri4.unitri4_three_step_nilpotent}, \code{unitri4_not_two_step_nilpotent}) For all $g,h,k,l \in U_4(\Z)$, $[[[g,h],k],l] = I_4$, whereas there exist explicit $g,h,k \in U_4(\Z)$ with $[[g,h],k] \neq I_4$.
+\item (\code{Lie4.unitri4_exact_step3_bch_identity}) Clearing denominators by $279936 = 12 \cdot 23328$, the exact integer Baker--Campbell--Hausdorff identity holds for all $X, Y \in \mathfrak{u}_4(\Z)$:
+\[
+  279936 \cdot \log(\exp(X)\exp(Y)) = 23328 \cdot \Bigl(12(X+Y) + 6[X,Y] + [X,[X,Y]] - [Y,[X,Y]]\Bigr).
+\]
+\item (\code{unipotent_all_s_commutator_filtration}, \code{unipotent_all_s_nilpotent}) For every $m, a, b \ge 1$, if $A \in U_m^{(a)}$ and $B \in U_m^{(b)}$, then $[A,B] \in U_m^{(a+b)}$. Consequently, for every $s \ge 1$, every $s$-fold iterated commutator in $U_{s+1}(\Z)$ equals $I_{s+1}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Formalization Notes]
+For general $m$, the matrix inverse of any $A \in U_m^{(1)}$ is constructed explicitly via the terminating nilpotent Neumann series $\sum_{r=0}^{m-1} (I - A)^r$ (\code{unipInv}) and proved two-sided (\code{unipInv_mul_left}, \code{unipInv_mul_right}), yielding $[U_m^{(a)}, U_m^{(b)}] \subseteq U_m^{(a+b)}$ by entrywise degree tracking without importing matrix ring libraries.
+\end{proof}
+
+To capture the discrete obstruction of Leng~\cite{Leng2024Inverse} and Bourgain's regular Bohr sets~\cite{Bourgain1999} in exact integer arithmetic, Module~1 also proves two analytic-combinatorial building blocks.
+
+\begin{theorem}[Safe-Interior Cubic Bracket and Regular Nil-Bohr Radius]
+\label{thm:bracket-bohr}
+The following unconditional integer bounds hold:
+\begin{enumerate}
+\item (\code{leng2024_cubic_bracket_safe_interior_diff3_and_diff4}) Let $P, Q > 0$ and $\alpha,\beta,\gamma,x,d \in \N$. Define the cubic bracket polynomial $\Phi_3(y) = \lfloor \alpha y / P \rfloor \lfloor \beta y / Q \rfloor (\gamma y)$. Under the non-carry safe-interior conditions $(\alpha x \bmod P) + 4(\alpha d \bmod P) < P$ and $(\beta x \bmod Q) + 4(\beta d \bmod Q) < Q$, the third forward difference $\Delta_d^3 \Phi_3(x)$ is exact constant $6 \lfloor \alpha d / P \rfloor \lfloor \beta d / Q \rfloor \gamma d$ and the fourth forward difference vanishes identically: $\Delta_d^4 \Phi_3(x) = 0$.
+\item (\code{regular_nilbohr_radius_exists}) Let $D, m \ge 1$ and let $V : \N \to \N$ be monotone non-decreasing with doubling bound $V(2Dm) \le 2^D V(0)$. Then there exists an index $j < Dm$ satisfying the regular boundary-shell inequality
+\[
+  m \cdot \bigl(V(2j+2) - V(2j)\bigr) \le V(2j).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof Sketch]
+Part~(2) is established over $\Z$ via Bernoulli's inequality $(m+1)^m \ge 2 m^m$ (\code{one_plus_inv_pow_ge_two}): if every shell violated the inequality, the telescoping product across $j = 0, \dots, Dm-1$ would force $m^{Dm} V(2Dm) > (m+1)^{Dm} V(0) \ge 2^D m^{Dm} V(0)$, contradicting doubling.
+\end{proof}
+
+\FloatBarrier
+
+\section{Gowers \texorpdfstring{$U^4$}{U4} Bilinear Phase-Graph Energy and All-Order Separation}
+\label{sec:gowers}
+
+Module~2 (\code{M04Frontier.GowersU4AndAllOrderHierarchy}, 1,763 lines, 76 declarations) develops exact integer Walsh--Fourier analysis, Parseval's identity, and arbitrary-order Gowers cube sums over $\F_2^n$:
+\[
+  \mathrm{gowersCubeSum}(n, d, f) := \sum_{x, h_1, \dots, h_d \in \F_2^n} \prod_{\omega \in \{0,1\}^d} f\!\Bigl(x \oplus \bigoplus_{i=1}^d \omega_i h_i\Bigr) = 2^{n(d+1)} \|f\|_{U^d}^{2^d}.
+\]
+
+\begin{theorem}[All-Order Strict Separation and Exact $\F_2^4$ 4-Level Quartic Witness]
+\label{thm:gowers-sep}
+The following separation theorems hold over $\F_2$:
+\begin{enumerate}
+\item (\code{all_order_gowers_strict_separation_f2}) For every $d \ge 1$, let $f_d : \F_2^d \to \{\pm 1\}$ be the top-degree monomial phase $f_d(x) = (-1)^{x_0 x_1 \cdots x_{d-1}}$. Then
+\[
+  \|f_d\|_{U^{d+1}}^{2^{d+1}} = 1 \qquad\text{and}\qquad \|f_d\|_{U^d}^{2^d} \le 1 - 2 \cdot 2^{-d^2} < 1.
+\]
+\item (\code{quartic_f2_4_exact_4level_gowers_separation}) On $\F_2^4$, the quartic phase $f_4(x) = (-1)^{x_0 x_1 x_2 x_3}$ satisfies the pure-kernel certified exact values
+\[
+  \|f_4\|_{U^2}^4 = \frac{151}{256}, \qquad \|f_4\|_{U^3}^8 = \frac{197}{512}, \qquad \|f_4\|_{U^4}^{16} = \frac{197}{512}, \qquad \|f_4\|_{U^5}^{32} = 1,
+\]
+implying the strict 4-level separation $\|f_4\|_{U^2} < \|f_4\|_{U^3} < \|f_4\|_{U^4} < \|f_4\|_{U^5} = 1$.
+\end{enumerate}
+\end{theorem}
+
+The key quantitative step toward the $U^4$ inverse theorem (extending Gowers~\cite{Gowers1998} and Samorodnitsky~\cite{Samorodnitsky2007}) is an exact constant-$1$ bilinear phase-graph additive energy bound, proved directly over $\Z$ via double Cauchy--Schwarz and Walsh--Parseval.
+
+\begin{theorem}[Exact Constant-1 $U^3$ and M04 $U^4$ Bilinear Phase-Graph Energy]
+\label{thm:u4-energy}
+Let $n \in \N$ and let $f : \F_2^n \to \Z$ satisfy $|f(x)| \le 1$ for all $x \in \F_2^n$.
+\begin{enumerate}
+\item (\code{u3_phase_graph_energy_exact}) If $\psi : \F_2^n \to \F_2^n$ chooses a dominant Walsh frequency for each multiplicative derivative $\Delta_h f$, then
+\[
+  \mathrm{u3Sum}(n, f)^3 \le (2^n)^8 \cdot E(\Gamma_\psi),
+\]
+where $E(\Gamma_\psi)$ counts additive quadruples $(h_1,h_2,h_3,h_4)$ with $h_1 \oplus h_2 = h_3 \oplus h_4$ and $\psi(h_1) \oplus \psi(h_2) = \psi(h_3) \oplus \psi(h_4)$.
+\item (\code{u4_bilinear_phase_graph_energy_exact}) If $\varphi : \F_2^n \times \F_2^n \to \F_2^n$ chooses a dominant Walsh frequency for every double derivative $\Delta_{h_1}\Delta_{h_2} f$, then
+\[
+  \mathrm{u4Sum}(n, f)^3 \le (2^n)^{11} \sum_{h_1 \in \F_2^n} E(\Gamma_{\varphi(h_1, \cdot)}).
+\]
+Equivalently, in normalized form, $\|f\|_{U^4}^{48} \le 2^{-4n} \sum_{h_1 \in \F_2^n} 2^{-3n} E(\Gamma_{\varphi(h_1,\cdot)})$ with exact constant $1$.
+\item (\code{thirdDerivPhase_S3_symm}) The third discrete phase derivative $\Delta_{h_1}\Delta_{h_2}\Delta_{h_3}\theta(x)$ is strictly $S_3$-symmetric in $(h_1, h_2, h_3)$.
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+
+\section{Order-4 Tensor Rank Separation and Conditioned Cubic Varieties}
+\label{sec:tensors-cubic}
+
+At order $k-1 = 4$, the partition rank $\prank_4$ and slice rank $\srank_4$ diverge sharply~\cite{Lovett2019,Naslund2020}, creating a fundamental obstruction (Killer~C) for 5-APs over $\F_p^n$. Module~3 (\code{M04Frontier.Order4TensorRankB19}, 884 lines, 42 declarations) gives the first zero-Mathlib proof of unbounded separation across all primes and all dimensions.
+
+\begin{theorem}[Unbounded Order-4 Separation for All Primes $p$ and All $n \ge 1$]
+\label{thm:order4-rank}
+Let $p$ be any prime (\code{PrimeMod p}) and $n \ge 1$. Define the balanced $(2,2)$ order-4 tensor $T_n : (\F_p^n)^4 \to \F_p$ by
+\[
+  T_n(x, y, z, w) := \Bigl(\sum_{i=0}^{n-1} x_i y_i\Bigr)\Bigl(\sum_{j=0}^{n-1} z_j w_j\Bigr) \pmod{p}.
+\]
+Then (\code{order4_prank_eq_one_srank_eq_n}):
+\[
+  \prank_4(T_n) = 1 \qquad\text{and}\qquad \srank_4(T_n) = n.
+\]
+Moreover, Module~3 establishes strict monotone order-$d$ diagonal zero-product bias (\code{order_d_diagonal_bias_strictly_increases}) and the 16-term quartic polarization identity $\Delta^4 Q(0) = 24 T(x,y,z,w)$ (\code{quartic_polarization_int}) with explicit inverses $24^{-1} \bmod p$ for $p \in \{5, 7, 11\}$ (\code{quartic_depolarize_inverses}).
+\end{theorem}
+
+\begin{proof}[Proof Mechanism]
+Since $T_n$ factors into two order-2 tensors, $\prank_4(T_n) \le 1$. Conversely, any putative slice-rank decomposition of $T_n$ of length $r < n$ splits into $r_1 + r_2 + r_3 + r_4 = r$ slices along the four coordinates. Using constructive $\F_p$ Gaussian elimination (\code{echelon_nullspace_exists}), we extract orthogonal subspaces $U, V, W, Z \subseteq \F_p^n$ annihilating all linear factors in each slice class. Because $(n - r_1) + (n - r_2) > n$ or $(n - r_3) + (n - r_4) > n$ fails simultaneously only when $r \ge n$, our constructive bipartite pairing lemma (\code{orthogonal_nonzero_pairing}) produces vectors $(x,y,z,w)$ on which every slice vanishes while both inner products $\langle x, y \rangle \not\equiv 0$ and $\langle z, w \rangle \not\equiv 0 \pmod p$, contradicting $T_n(x,y,z,w) = 0$.
+\end{proof}
+
+Module~4 (\code{M04Frontier.ConditionedCubicVarietyF7}, 313 lines, 20 declarations) formalizes Blueprint~A's solution to the exponential quadratic-codimension cascade (\textbf{Trap~5}) when regularizing cubic polynomials over $\F_p^n$:
+
+\begin{theorem}[Conditioned Single-Atom Cubic Elimination and Trap~5 Severing]
+\label{thm:cubic-var}
+Over any prime field $\F_p^n$, the following hold:
+\begin{enumerate}
+\item (\code{cubic_part_rank_elimination_const}) Given any cubic--quadratic variety $W$ over $\F_p^n$ and a cubic form $P$ of partition rank $R_3$, conditioning on a single atom fixes $P$ to a constant while appending only $R_3 + 1$ linear and $R_3 + 1$ quadratic equations.
+\item (\code{list_fiber_pigeonhole_density}) Exact zero-float integer pigeonhole proves that if a finite ambient set $W$ is partitioned into fibers $F_1, \dots, F_m$ with $|A \cap W| \cdot D \ge |W| \cdot N$, then at least one non-empty fiber $F_i$ preserves or increases the exact density ratio.
+\item (\code{conditioned_severs_exp_cascade_and_trap5_witness}) Across $d_3$ cubic forms of partition rank $R_3$, conditioned single-atom refinement yields linear quadratic count $d_2^{\mathrm{cond}} = d_{2,\mathrm{init}} + d_3 (R_3 + 1)$, whereas naive full-factor refinement explodes exponentially as $d_2^{\mathrm{naive}} = (C+1)^{d_3} d_{2,\mathrm{init}}$. At the concrete Trap~5 benchmark ($d_{2,\mathrm{init}} = 4, R_3 = 1, C = 2, d_3 = 4$), $d_2^{\mathrm{cond}} = 12$ vs.\ $d_2^{\mathrm{naive}} = 324$ ($27\times$ exact reduction).
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+
+\section{Alon--F\"uredi, Jamison--Brouwer--Schrijver, and Exact Finite-Field Caps}
+\label{sec:jbs}
+
+Module~5 (\code{M04Frontier.JamisonBrouwerSchrijverFp}, 1,310 lines, 58 declarations) delivers a completely self-contained zero-Mathlib polynomial method over $\F_p^n$ (Lagrange root bound, power-sum vanishing $\sum_{t \in \F_p} t^e \equiv 0 \pmod p$ for $0 \le e < p-1$, and multivariable degree induction), proving the classical affine blocking theorems~\cite{AlonFuredi1993,Jamison1977,BrouwerSchrijver1978} and exact finite-field progression caps.
+
+\begin{theorem}[Alon--F\"uredi, Jamison--Brouwer--Schrijver, and Exact $r_p(\F_p^2)$]
+\label{thm:jbs}
+For every prime $p$ (\code{PrimeMod p}) and dimension $n \ge 1$:
+\begin{enumerate}
+\item (\code{alon_furedi_hyperplane_covering_fp}) Any collection $\mathcal{L}$ of affine hyperplanes in $\F_p^n$ missing a point $x_0 \in \F_p^n$ while covering $\F_p^n \setminus \{x_0\}$ satisfies $|\mathcal{L}| \ge n(p-1)$.
+\item (\code{jamison_brouwer_schrijver_blocking_set_fp}) Every affine hyperplane blocking set $B \subseteq \F_p^n$ satisfies $|B| \ge n(p-1) + 1$.
+\item (\code{p_ap_free_f2_exact_all_primes}, \code{p_ap_free_fn_card_le}, \code{m04_exact_f5_f7_2d_caps}) Every $p$-AP-free subset $A \subseteq \F_p^2$ satisfies $|A| \le (p-1)^2$, attained by $\{0,\dots,p-2\}^2$, so
+\[
+  r_p(\F_p^2) = (p - 1)^2 \qquad (\forall \text{ prime } p), \qquad r_p(\F_p^n) \le p^{n-2}(p-1)^2 \qquad (\forall n \ge 2).
+\]
+In particular, $r_5(\F_5^2) = 16$ and $r_7(\F_7^2) = 36$ exactly.
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+
+\section{Five-Tier M04 Rate Ladder, Rankin Ceiling, and Reduction-Only 3-Killers}
+\label{sec:regimes}
+
+Module~6 (\code{M04Frontier.M04FiveTierRegimeAndReductions}, 462 lines, 26 declarations) formalizes the quantitative hierarchy separating all five asymptotic regimes of Target~M04 using exact integer logarithms $t = \mathrm{logLog2}(N)$, eliminating floating-point ambiguity.
+
+\begin{theorem}[Five-Tier Strict Rate-Ladder Tower and Rankin Feasibility Ceiling]
+\label{thm:5tier}
+Let $t = \mathrm{logLog2}(N)$. Define the five integer reciprocal density scales:
+\begin{align*}
+  \mathrm{Tier}_0(N) &= t && \text{(Gowers 2001)}, \\
+  \mathrm{Tier}_1(N) &= 2^{\lfloor \sqrt{t} \rfloor} && \text{(Leng--Sah--Sawhney 2024)}, \\
+  \mathrm{Tier}_2(N) &= 2^t && \text{(Green--Tao Polylog)}, \\
+  \mathrm{Tier}_3(N) &= 2^{t \lfloor \sqrt{t} \rfloor} && \text{(Super-Polylog)}, \\
+  \mathrm{Tier}_4(q, N) &= 2^{\lfloor 2^t / q \rfloor} && \text{(Quasipolynomial of exponent $1/q$)}.
+\end{align*}
+\begin{enumerate}
+\item (\code{five_tier_strict_separation_tower}) For every $q \ge 1$ and every $N$ with $t \ge \max(36, (10+2q)q)$,
+\[
+  \mathrm{Tier}_0(N) < \mathrm{Tier}_1(N) < \mathrm{Tier}_2(N) < \mathrm{Tier}_3(N) < \mathrm{Tier}_4(q, N).
+\]
+\item (\code{rankin_feasibility_ceiling_k5}, \code{rankin_k5_rules_out_q2}) Monotonicity in $1/q$ combined with Rankin's lower bound $r_5(N) \ge N \exp(-c (\log N)^{1/3})$~\cite{Rankin1961} rules out $q \le 2$, certifying that any valid quasipolynomial upper bound for $k=5$ must satisfy $q \ge 3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[\code{REDUCTION_ONLY}: Three-Killer Density Closure, Non-Vacuity, and Necessity]
+\label{thm:3killer-iter}
+\label{thm:3killer-quasipoly}
+\label{thm:3killer-nonvac}
+In \code{M04Frontier.FiveTierRegimeAndReductions}:
+\begin{enumerate}
+\item Given an abstract finite density-increment model \code{M : M04ThreeKillerModel} satisfying a simultaneous three-killer closure certificate \code{C : M04ThreeKillerClosure M} (encoding Killer~A inverse correlation, Killer~B regular nil-Bohr increment, and Killer~C polynomial equidistribution scale loss), kernel-checked induction (\code{m04_three_killers_imply_density_bound_reduction}) bounds each iteration, and \code{m04_three_killers_quasipoly_reduction} bounds the initial reciprocal density strictly below $2^{b+1}$ whenever the scale budget supports $\mathrm{incDenom} \cdot (b+1)$ increment rounds.
+\item (\code{m04_killers_nonvacuous_and_necessary}) The hypothesis bundle is \emph{non-vacuous} (witnessed by an explicit finite realization), and \emph{minimal}: three explicit adversarial models prove that dropping Killer~A, Killer~B, or Killer~C individually allows the density bound to fail.
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+
+\section{Universal All-\texorpdfstring{$k$}{k} Gap-Slack Residue Pigeonhole and Two-Scale Lift}
+\label{sec:gapslack}
+
+Module~7 (\code{M04Frontier.UniversalGapSlackAllK}, 1,632 lines, 59 declarations) proves an unconditional, exact non-asymptotic theorem valid for \emph{all} progression lengths $k \ge 4$ and \emph{all} interval lengths $N \in \N$. Let $B = [0, k^2) \setminus A$ be the deletion list of a $k$-AP-free set $A \subseteq [0, k^2)$ of size $|B| = k + e$.
+
+\begin{lemma}[Gap-Slack Residue Pigeonhole Master Inequality]
+\label{lem:gapslack}
+(\code{gap_slack_master_ineq}) Let $k \ge 3$ and $1 \le m \le k$. Every $k$-AP-free set $A \subseteq [0, k^2)$ with $|B| = k + e$ satisfies:
+\begin{enumerate}
+\item Every consecutive interior gap $g_i = b_{i+1} - b_i$ of $B$ satisfies $1 \le g_i \le k$, with $b_0 < k$ and $k^2 \le b_{\mathrm{last}} + k$, forcing total slack $\sum_i (k - g_i) \le (e+1)k - 1$.
+\item For every step $d \in \{1, \dots, k\}$, $B$ must cover all $d$ residue classes modulo $d$ (otherwise an omitted residue class forms a $k$-AP of step $d$ inside $[0, k^2)$), so $B$ has at most $k + e - d$ residue collisions modulo $d$. Because each interior gap $g_i = d$ forces a residue collision $b_{i+1} \equiv b_i \pmod d$, the count $n_s$ of interior gaps of slack $s = k - d$ obeys $n_s \le e + s$.
+\item Combining the linear slack budget with the quadratic collision cap yields for every cutoff $m \in \{1, \dots, k\}$:
+\[
+  6 m (k + e - 1) \le 6 (e+1) k + 3 e m (m-1) + m (m-1) (2m - 1).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{theorem}[Universal All-$k$ Gap-Slack, Two-Scale Lift, and Prime Sandwich]
+\label{thm:gapslack-main}
+The following universal non-asymptotic bounds hold:
+\begin{enumerate}
+\item (\code{gap_slack_quadratic_threshold}) Whenever $10 e^2 + 11 e + 9 \le 3k$, every $k$-AP-free subset $A \subseteq [0, k^2)$ satisfies
+\[
+  |A| + k + (e + 1) \le k^2, \qquad \text{hence } r_k(k^2) \le k^2 - k - \Omega(\sqrt{k}).
+\]
+In particular, $e = 1$ holds analytically for all $k \ge 10$ ($30 \le 3k$), $e = 2$ for $k \ge 24$, $e = 3$ for $k \ge 44$, $e = 4$ for $k \ge 71$, and $e = 5$ for $k \ge 105$.
+\item By \code{searchSmallK_all_false} and \code{searchSmallK_complete}, for the remaining six small cases $k \in \{4, 5, 6, 7, 8, 9\}$, a soundness-proved residue-and-step-2/3 pruned DFS discharges $|B| = k+1$ purely inside Lean's kernel via \code{decide +kernel} (zero \code{native_decide}) across only \emph{1,112 total search nodes} ($143, 191, 265, 276, 164, 73$ respectively).
+\item Combining both regimes (\code{all_k_ge_4_square_block_double_sub}, \code{all_k_ge_4_two_scale_double_sub}, and \code{all_k_unbounded_sqrt_two_scale}), unconditionally for \textbf{every} $k \ge 4$ and \textbf{every} $N \in \N$,
+\[
+  r_k(k^2) \le k^2 - k - 2, \qquad r_k(N) \le N - \Bigl\lfloor \frac{N}{k} \Bigr\rfloor - 2 \Bigl\lfloor \frac{N}{k^2} \Bigr\rfloor,
+\]
+and whenever $10 e^2 + 11 e + 9 \le 3k$,
+\[
+  r_k(N) \le N - \Bigl\lfloor \frac{N}{k} \Bigr\rfloor - (e+1)\Bigl\lfloor \frac{N}{k^2} \Bigr\rfloor.
+\]
+\item (\code{prime_square_block_sandwich}) For every prime $p \ge 5$, the base-$p$ grid witness $\{x < p^2 : \lfloor x/p \rfloor < p-1 \land (x \bmod p) < p-1\}$ is $p$-AP-free of cardinality $(p-1)^2$, yielding the exact two-sided sandwich
+\[
+  (p-1)^2 \le r_p(p^2) \le p^2 - p - 2.
+\]
+\end{enumerate}
+\end{theorem}
+
+\FloatBarrier
+
+\section{Machine Verification, Zero-Float Oracles, and Adversarial Arena}
+\label{sec:verification}
+
+All 7 Lean~4.36.0 modules and the Palomar facade \code{Solution.lean} build with zero Mathlib, \code{autoImplicit = false}, and \code{warningAsError = true}, and pass six independent verification gates via \code{verify_m04_frontier.py} and \code{m04_adversarial_arena.py} (in \code{scripts/}):
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of M04Frontier Lean~4.36.0 Modules and Verification Telemetry.}
+\label{tab:modules}
+\small
+\begin{tabularx}{\textwidth}{@{}lrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+Module / Artifact & Lines & Decls & Audited Crown Theorems \& Verification Gate \\
+\midrule
+\code{AllStepNilgroupsBCH} & 871 & 86 & $U_4(\Z)$ step-3, BCH ($279936$), all-$s$ filtration, Leng bracket, regular nil-Bohr \\
+\code{GowersU4AndAllOrderHierarchy} & 1,763 & 76 & All-$d$ $\F_2$ separation, $\F_2^4$ quartic 4-level, $U^3$ \& $U^4$ const-1 energy, $S_3$ \\
+\code{Order4TensorRankB19} & 884 & 42 & $\prank_4 = 1 < n = \srank_4$ ($\forall p, n$), diagonal bias, 16-term polarization \\
+\code{ConditionedCubicVarietyF7} & 313 & 20 & Conditioned cubic elimination ($R_3+1$), fiber pigeonhole, Trap~5 ($12$ vs.\ $324$) \\
+\code{JamisonBrouwerSchrijverFp} & 1,310 & 58 & Alon--F\"uredi, JBS blocking, $r_p(\F_p^2)=(p-1)^2$, $r_p(\F_p^n)$, $r_5=16, r_7=36$ \\
+\code{M04FiveTierRegimeAndReductions} & 462 & 26 & 5-tier tower, Rankin $q \ge 3$, \code{REDUCTION_ONLY} 3-Killers + non-vacuity/necessity \\
+\code{UniversalGapSlackAllK} & 1,632 & 59 & Gap-Slack master, $10e^2+11e+9 \le 3k$, pure-kernel $k=4..9$, two-scale, sandwich \\
+\midrule
+\textbf{Total / Independent Gates} & \textbf{7,235} & \textbf{367} & \textbf{38/38 standard axioms only; \code{leanchecker --fresh} PASS} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{Adversarial Arena Results (Zero-Float Exact Integer Arithmetic)}
+\begin{itemize}
+\item \emph{Trap~4 (Cubic Weyl $\F_7^3$):} Exact residue counts of $x^3+y^3+z^3 \bmod 7$ are [55, 90, 27, 27, 27, 27, 90], giving $L^2$ excess $7 \sum c_r^2 - 343^2 = 37{,}338 > 0$.
+\item \emph{Trap~5 (Partition-Rank Cascade Severing):} Across $d_3 = 1,\dots,6$ with $R_3 = 1$ and $d_{2,\mathrm{init}} = 4$, conditioned $d_2$ grows linearly ($6$, $8$, $10$, $12$, $14$, $16$) while naive full-factor refinement explodes ($12$, $36$, $108$, $324$, $972$, $2916$), achieving an exact $27\times$ reduction at $d_3 = 4$ and $182\times$ at $d_3 = 6$.
+\item \emph{Trap~6 (Step-3 Bracket Carry Leakage):} On $\Z/2003\Z \times \Z/1999\Z$ with parameters $\alpha = 17$, $\beta = 23$, $\gamma = 5$, and $d = 11$, all $625$ safe-interior points satisfy $\Delta_d^4 \Phi_3(x) = 0$ exactly while $1{,}347$ boundary points leak non-zero carries, demonstrating why Killer~B regularity is indispensable.
+\item \emph{Live Negative Tamper Rejection:} Injecting a false equation ($1=2$) exits non-zero under Lean's kernel, and injecting \code{sorry} triggers immediate \code{sorryAx} rejection by the automated axiom verifier.
+\end{itemize}
+
+\FloatBarrier
+
+\section*{AI-Assistance and CRediT Disclosure}
+Conceptualization, mathematical direction, epistemic boundary enforcement, verification standards, and final editorial sign-off were performed by Alexander Stephen Donahue. AI-assisted proof synthesis, Lean~4 formalization drafting, adversarial test design, and \LaTeX{} preparation were used under full deterministic machine verification (\code{lake build}, \code{lake env leanchecker --fresh}, and zero-float AST-audited Python oracles). This preprint has not undergone formal peer review.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}
