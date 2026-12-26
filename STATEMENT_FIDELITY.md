@@ -39,3 +39,8 @@ Every exported crown theorem in `Solution.lean` / `VerifyAxioms.lean` is checked
   - `m04_killers_nonvacuous_and_necessary` proves 3 independent counterexamples showing that dropping Killer A, Killer B, or Killer C individually allows the density bound to fail.
   - `scripts/verify_m04_frontier.py` runs a **live negative tamper test** injecting a temporary `sorry` / false claim and asserting Lean exits non-zero, plus an AST zero-float / zero-forbidden-construct scanner across all `.lean` and `.py` files.
   - `scripts/m04_adversarial_arena.py` executes exact-integer adversarial simulations of `Trap 4` (cubic Weyl sum on $\mathbb{F}_7^3$), `Trap 5` ($27\times$ naive factor cascade vs. conditioned single atom), and `Trap 6` (step-3 cubic bracket carry leakage on $\mathbb{Z}/2003\mathbb{Z}$).
+
+
+## Development proof packet statement fidelity (2026-12-26)
+
+The own analytical proofs in proof-packets/m04-cubic-terminal-quadratic-spread-obstruction-2026-12-26/paper.tex are independently reviewed and accompanied by exact Python arithmetic/finite controls. Their assumptions are explicitly joint polar analytic rank, leading-linear independence, and terminal dimension, not inferred from the existing Lean cubic-rank model. Proper count conventions are separate in the two parts: ambient pairs with h≠0 vs normalization over nonzero directions. No new Lean bridge is asserted. The existing formal source, Challenge and Solution are byte-identical to the original immutable Git revision. Manifest EOL repair is documented in ERRATA.md and does not certify a new semantic replay.

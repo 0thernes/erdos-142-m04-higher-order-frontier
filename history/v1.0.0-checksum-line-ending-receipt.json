@@ -1,0 +1,21 @@
+{
+  "base": "37f8afa70ebc0f93fa1d171680aac8aa4e2433ce",
+  "prior_hosted_ci": 51217047730,
+  "original_git_manifest_sha256": "2a160fbf8c6b5f5f1aeffc153b39da1152a3467ff7c919e9d51d43c06c0b1a23",
+  "original_windows_manifest_sha256": "ec976451a4302eeccc1c14249703a9f4ebee4c6f277bb93c3124ff69a63513e9",
+  "entries": 28,
+  "matching_git_entries": 26,
+  "line_ending_discrepancies": [
+    {
+      "file": "M04Frontier/GowersU4AndAllOrderHierarchy.lean",
+      "historical_windows_crlf_sha256": "a027b0183850b38ea7480b337a10c444fdcafa1e86cfdd6c16f2e30876371d94",
+      "immutable_git_lf_sha256": "b2b991067f2feff1142e4a0a888ec86a0d27783a1cde67b6c3c55f1b1e055ed8"
+    },
+    {
+      "file": "paper/main.tex",
+      "historical_windows_crlf_sha256": "856d2f461946edb5596f8af89cc346d3131ec5e040c96077e1dece24e532ca69",
+      "immutable_git_lf_sha256": "6e0e56236d33b7686f1dabdf78b64b32cf33498ef736ed3b715f8d264cdd4b05"
+    }
+  ],
+  "scope": "Windows CRLF files normalized to identical Git LF contents; no Lean semantic change. Historical checksums preserved verbatim; active root manifest now hashes current index bytes."
+}

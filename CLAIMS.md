@@ -55,3 +55,13 @@
 | R1 | `m04_three_killers_imply_density_bound_reduction` | `M04FiveTierRegimeAndReductions` | Kernel-checked induction showing Killers A+B+C imply density-increment step bound. |
 | R2 | `m04_three_killers_quasipoly_reduction` | `M04FiveTierRegimeAndReductions` | Kernel-checked quasipolynomial closure conditional on `M04ThreeKillerClosure M`. |
 | R3 | `m04_killers_nonvacuous_and_necessary` | `M04FiveTierRegimeAndReductions` | Explicit non-vacuity realization + 3 adversarial counterexamples proving dropping any single killer (A, B, or C) breaks the closure. |
+
+
+## Development analytical results (2026-12-26; separate from Class B/C/E Lean declarations)
+
+| ID | Statement | Evidence / precise boundary |
+| --- | --- | --- |
+| M04-T1 | Joint polar-rank star counting, affine restriction rank loss ≤rc, and dense terminal proper 5-AP on a specified cubic atom at relative density ≥101/125 | Independently reviewed analytic proof and exact controls in [proof-packets/m04-cubic-terminal-quadratic-spread-obstruction-2026-12-26](proof-packets/m04-cubic-terminal-quadratic-spread-obstruction-2026-12-26/README.md). Requires independent leading linears, R_r≥2^r(d+2s+5) for each r=2,3 present, n≥s+1; ambient proper count >2452/14706125·7^(-d−s). Does not prove the assumed ranks for arbitrary inverse outputs. |
+| M04-T2 | Vanishing balanced U3 and bounded quadratic spread need not guarantee any universal fixed fraction of independent-density 5-AP mixing | Explicit cubic block union, exact scalar ratio77/81, tensor ratio(77/81)^m; uniform on every nonempty ≤r quadratic fiber, even r≤L/32 for fixed m. Limiting density depends on m. Not AP-free or a disproof of density-dependent bounds/cubic-aware counting. |
+
+Both are scoped analytical results, not formalized Lean declarations. W04/W05/W07/W08 actual inverse/increment/rank survival interfaces and OP-15 integer nil-Bohr transfer remain unproved here. No new asymptotic or global closure. The prior "worldwide-open" and historical formalization language above is the v1.0.0 release account, not a fresh global literature-ranking claim.

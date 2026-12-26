@@ -1,0 +1,5 @@
+# Reproducible index and checkout hashes for source and receipts.
+* text=auto eol=lf
+*.pdf -text
+*.tar.gz -text
+history/CHECKSUMS-v1.0.0-windows-crlf.sha256 binary
