@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "plane_profiles": 50,
+  "unique_edges": 1176,
+  "normal_form_count": 8008,
+  "normal_form_min": 9,
+  "histogram": {
+    "9": 44,
+    "10": 297,
+    "11": 870,
+    "12": 1752,
+    "13": 1656,
+    "14": 840,
+    "15": 601,
+    "16": 822,
+    "17": 663,
+    "18": 207,
+    "19": 75,
+    "20": 105,
+    "21": 60,
+    "22": 9,
+    "23": 3,
+    "24": 4
+  },
+  "cube_witness": 104,
+  "cube_ordered_checks": 35568,
+  "cube_upper": 144,
+  "scope": "Independent finite witness and DP/normal-form/upper proof replay; exact lower/upper only"
+}

@@ -70,3 +70,7 @@ Both are scoped analytical results, not formalized Lean declarations. W04/W05/W0
 ## M04-T3 and M04-T4 (new analytic development)
 
 [Full proof and independent review](proof-packets/m04-plane-star-terminal-2026-12-26/README.md). T3: same rank budget as T1, relative density >=7/12 and ambient proper AP probability >3810964973/5190791529000 times 7^(-d-s1). T4: stronger joint degree-r polar rank >=2^r(d+2s2+5), s2=2d1+5d2+9d3, independent leading linears, n>=s2+4, density>=23/50 gives proper probability >1488136828093/448671256600644000 times 7^(-d-s2); n>=s2+3 at density>=47/100 also suffices. Actual cap22 elementary affine proof. Both finite-field, analytic and independently reviewed, not new Lean. No arbitrary inverse-output rank or low-density iteration. OP-15 and global r5 remain separate.
+
+## M04-T5 (finite plane supersaturation and cube extremal bracket)
+
+[Exact scoped proof and independent replay](proof-packets/m04-f7-line-plane-supersaturation-2026-12-26/README.md). Count distinct unordered proper 5AP sets, not oriented start-step pairs. Exact 36 of 50 plane occupancy minima; all other occupancy intervals explicitly bounded. Occupancy25 lower4 upper6, conditional normal-form census minimum9 only. Cube 104≤r5(F7^3)≤144; not exact. Independent arithmetic and paper reviews PASS, no new Lean, no asymptotic rate or general OP-14/OP-15 closure. Prior known r5(F7^2)=22 retained with no priority claim.

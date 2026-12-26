@@ -6,3 +6,6 @@ history/CHECKSUMS-v1.0.0-windows-crlf.sha256 binary
 
 # Preserve reviewed plane-star PDF as binary, including patch transfer.
 proof-packets/m04-plane-star-terminal-2026-12-26/paper.pdf binary
+
+# Preserve exact reviewed finite supersaturation paper in binary patches.
+proof-packets/m04-f7-line-plane-supersaturation-2026-12-26/paper.pdf binary

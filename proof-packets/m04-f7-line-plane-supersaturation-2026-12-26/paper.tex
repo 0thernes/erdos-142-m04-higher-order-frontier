@@ -1,0 +1,199 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F_7}
+\newcommand{\AP}{\operatorname{AP}_5}
+\title[Finite five-term progression bounds]{Finite five-term progression supersaturation in the affine plane over seven elements and bounds in dimension three}
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: 0009-0006-8168-9648. AI-assisted mathematical investigation and computation.}
+\subjclass[2020]{05D10, 11B25, 51E20, 68R05}
+\keywords{Arithmetic progressions, affine geometry, supersaturation, exact finite certificate}
+\date{December 26, 2026}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+For a subset of the affine plane over seven elements, we study the minimum number of distinct five-point sets forming proper five-term arithmetic progressions at each prescribed occupancy. An exact direction-profile dynamic program gives a universal lower envelope; explicit witnesses give upper bounds at every occupancy. Using the known extremal value 22, we establish equality at 36 occupancies, including 23, 36 and all occupancies from 39 to 49. A further finite normal-form argument improves the occupancy-25 lower bound to four. In dimension three, a plane-deficit second-moment argument yields an upper bound of 144 on progression-free cardinalities. An explicit 104-point witness gives the lower bound 104. We distinguish proved finite results, computational certificates and unresolved intervals; no asymptotic bound, priority or complete three-dimensional classification is asserted.
+\end{abstract}
+\maketitle
+
+\section{Definitions and previous input}
+Let $V_d=\F^d$. A proper five-term progression is the set
+\[
+\{a,a+b,a+2b,a+3b,a+4b\},\qquad a\in V_d,\quad b\in V_d\setminus\{0\}.
+\]
+We count distinct \emph{sets}, not oriented parametrizations. Write
+\[
+r_5(V_d)=\max\{|A|:A\subseteq V_d,\ \AP(A)=0\},\qquad
+s(m)=\min_{\substack{A\subseteq V_2\\ |A|=m}}\AP(A),
+\]
+where $\AP(A)$ denotes the number of such sets contained in $A$.
+We use the known input $r_5(V_2)=22$; this value is available in the finite-projective-arc literature \cite{hilllove,bouyukliev}. The companion exact-22 verification packet supplies the specific affine incidence contradiction and an explicit witness, with its source manifest pinned in the reproducibility section. We do not claim priority for that value.
+
+\begin{lemma}[Line identity]
+For every $A\subseteq V_d$,
+\[
+\AP(A)=\sum_{L}\binom{|A\cap L|}{5},
+\]
+where $L$ runs over all affine one-dimensional lines.
+\end{lemma}
+\begin{proof}
+Every proper five-term progression lies in a unique seven-point affine line. Conversely the complement of an arbitrary five-subset of a seven-point line consists of two distinct points $u,v$. Taking step $b=v-u$ along this line, the five consecutive points $v+b,\dots,v+5b$ are exactly the other five points. A five-subset cannot lie on distinct lines since any two distinct points determine their line. Summing over lines counts each set once.
+\end{proof}
+
+\section{Exact incidence relaxation and witnesses}
+\begin{theorem}[Direction-profile lower envelope]
+For $0\le m\le49$, let
+\[
+\mathcal P_m=\{v\in\{0,\ldots,7\}^7:v_1\le\cdots\le v_7,\ \sum_i v_i=m\},
+\quad p(v)=\sum_i\binom{v_i}{2},\quad c(v)=\sum_i\binom{v_i}{5}.
+\]
+Define $D_0(0)=0$, $D_0(j)=+\infty$ otherwise, and
+\[
+D_{r+1}(j)=\min_{v\in\mathcal P_m}\big(D_r(j-p(v))+c(v)\big).
+\]
+Then
+\[
+s(m)\ge D_8\left(\binom m2\right).
+\]
+For $m\ge23$ also $s(m)\ge m-22$. For $m>5$,
+\[
+s(m)\ge\left\lceil\frac{m\,s(m-1)}{m-5}\right\rceil.
+\]
+\end{theorem}
+\begin{proof}
+The affine plane has eight directions, each partitioning the points into seven parallel lines. The occupancies within any parallel class have sum $m$. Every unordered distinct pair of retained points determines exactly one line, hence the sum of the eight pair contributions is $\binom m2$. The previous lemma gives the sum of the eight costs exactly. Minimizing over all profiles, without requiring simultaneous geometric realization, yields the stated lower bound. The recurrence enumerates all such profile sequences by induction on $r$; infeasible negative indices have value $+\infty$.
+
+Deleting one point from each progression in a set of occupancy $m$ removes all such sets with at most $\AP(A)$ deletions. Since a progression-free set has at most 22 points, $\AP(A)\ge m-22$. Finally each of the $m$ single-point deletions leaves at least $s(m-1)$ progressions, and every original five-set survives exactly $m-5$ deletions. This proves the last inequality.
+\end{proof}
+
+The finite recurrence uses only integer arithmetic, with all $\binom{14}{7}=3432$ sorted seven-tuples before filtering by their sum. For each pair contribution the least cost suffices for the update. A profile minimizing this relaxation need not be realized by any actual point set, so an equality claim requires a separate actual witness. The verifier enumerates all 1176 distinct five-point edges in the plane and checks 50 explicit sets, one for each occupancy. Table~\ref{tab:bound} gives every remaining occupancy after the known zero regime $0\le m\le22$. The lower column incorporates the recurrence, deletion and the supplementary argument of Section~\ref{sec:m25}. In particular, an exact value is asserted only when lower and witnessed upper agree.
+
+\begin{table}[ht]
+\centering\small
+\caption{Certified finite plane envelope (distinct unordered five-point sets).}\label{tab:bound}
+\begin{tabular}{rrrrl}
+\toprule
+$m$ & $D_8(\binom m2)$ & Lower & Witnessed upper & Status\\
+\midrule
+23&0&1&1&\text{exact}\\
+24&0&2&3&\text{open interval}\\
+25&3&4&6&\text{open interval}\\
+26&9&9&10&\text{open interval}\\
+27&14&14&15&\text{open interval}\\
+28&18&18&21&\text{open interval}\\
+29&25&25&27&\text{open interval}\\
+30&32&32&36&\text{open interval}\\
+31&41&41&48&\text{open interval}\\
+32&58&58&67&\text{open interval}\\
+33&78&78&86&\text{open interval}\\
+34&98&98&105&\text{open interval}\\
+35&118&118&124&\text{open interval}\\
+36&144&144&144&\text{exact}\\
+37&188&188&189&\text{open interval}\\
+38&233&233&234&\text{open interval}\\
+39&279&279&279&\text{exact}\\
+40&324&324&324&\text{exact}\\
+41&370&370&370&\text{exact}\\
+42&420&420&420&\text{exact}\\
+43&525&525&525&\text{exact}\\
+44&630&630&630&\text{exact}\\
+45&735&735&735&\text{exact}\\
+46&840&840&840&\text{exact}\\
+47&946&946&946&\text{exact}\\
+48&1056&1056&1056&\text{exact}\\
+49&1176&1176&1176&\text{exact}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For example, the 23-point witness in the machine-readable appendix attains one edge; this also follows from the explicit finite scan. The witness appendix records even unresolved occupancies to avoid confusing the relaxed optimum with an achievable value.
+
+\section{A geometric refinement at occupancy 25}\label{sec:m25}
+\begin{proposition}
+$s(25)\ge4$.
+\end{proposition}
+\begin{proof}
+The incidence relaxation gives $s(25)\ge3$. Suppose a 25-point set has exactly three proper five-sets. They must be pairwise disjoint: otherwise two points could hit all three (one from an intersection and one from the third set), leaving a progression-free subset of at least 23 points. This contradicts $r_5(V_2)=22$.
+
+The exact finite profile enumeration is small. Enumerate all sorted direction profiles of length seven with entries between zero and seven, sum 25 and cost at most three. Recursively enumerate nondecreasing sequences of eight such profiles, pruning only pair totals above 300 or cost above three. At terminal depth require pair total 300. There is precisely one profile multiset:
+\[
+3\times(0,4,4,4,4,4,5),\qquad
+5\times(1,4,4,4,4,4,4).
+\]
+This exhaustive enumeration is replayed in the certificate accompanying this note. It describes three distinct directions having a five-point line and an empty parallel line in each.
+
+Normalize these three five-point lines by an invertible affine map to $y=0$, $x=0$, and $x+y=t$, where $t=0$ in the concurrent case and $t=1$ otherwise. Indeed, first translate their first two lines' intersection to the origin and use their two independent directions as axes. The third line has equation $\alpha x+\beta y=\gamma$ with both coefficients nonzero. Diagonal scaling sends it to $x+y=0$ when $\gamma=0$, and to $x+y=1$ otherwise.
+
+The corresponding three empty lines are $y=a$, $x=b$, $x+y=c$, with $a,b\ne0$ and $c\ne t$. Exhaust the $6^3$ choices for each $t$. Every intersection of two five-lines is absent from the set because their five-point subsets are disjoint. On each five-line choose all possible retained five-subsets outside the empty lines and all pairwise intersections. Reject a choice if the remaining points are insufficient to complete an occupancy-25 set. Then enumerate all ten additional points outside the three five-lines and three empty lines. This procedure includes coincident intersections, and does not assume the two empty-line intersections on a given five-line are distinct.
+
+There are 8008 completions after these necessary constraints; their least actual edge count is nine, by direct complete line-count evaluation. Thus no candidate has exactly three progression sets. This proves the lower bound four. The minimum nine is restricted to this normal-form census and is \emph{not} asserted as a lower bound on arbitrary 25-point sets.
+\end{proof}
+
+\section{The affine cube}
+\begin{theorem}
+\[
+104\le r_5(\F^3)\le144.
+\]
+\end{theorem}
+\begin{proof}
+Let $A\subseteq\F^3$ be progression-free, $m=|A|$. Every affine plane is isomorphic to $\F^2$, so its occupancy $k_P$ is at most 22. There are $(7^3-1)/(7-1)=57$ plane-normal directions, each consisting of seven parallel planes. Thus there are 399 planes. Each point is in one plane of each direction and each pair in eight planes (the normals orthogonal to the pair's nonzero difference form a two-dimensional subspace, with $(7^2-1)/(7-1)=8$ one-dimensional directions). Hence
+\[
+\sum_P k_P=57m,\qquad
+\sum_P k_P^2=57m+8m(m-1).
+\]
+Set $d_P=22-k_P\ge0$. Each parallel family has $\sum d_P=154-m$, giving $m\le154$ and
+\[
+\sum_P d_P^2\le57(154-m)^2.
+\]
+On the other hand the exact first and second moment identities imply
+\[
+\sum_P d_P^2=399\cdot22^2-44\cdot57m+57m+8m(m-1).
+\]
+For every integer $145\le m\le154$, subtracting the claimed upper bound from the exact expression gives
+\[
+-49m^2+15097m-1158696>0.
+\]
+For clarity the inequality can also be checked directly from the two displayed integer expressions on these ten values. At $m=145$, the exact moment is 4761 and the upper expression is 4617; at $m=154$ the exact moment is 4158 while the upper expression is zero. The difference is concave in $m$, so the two positive endpoint values suffice. Contradiction. Therefore $m\le144$.
+
+The explicit 104-point set in Appendix~\ref{sec:witness} has maximum line occupancy four, by the exact line-membership certificate. Equivalently, a complete scan of the $104(7^3-1)=35568$ retained-start/nonzero-step pairs finds no proper five-term progression. This yields the lower bound.
+\end{proof}
+
+\section{Verification scope}
+The mathematical lower bounds use exact finite combinatorics and elementary incidence identities. Computation evaluates the finite integer relaxation, the restricted normal-form exhaustion and the stored witnesses; none of the arguments depends on successful heuristic optimization. The companion immutable arithmetic packet has manifest SHA256
+\begin{center}
+\ttfamily\small 0fda9024bbd84fe1c3a9467940a007009823a9af9bb42b6e66714e8c348d8f56
+\end{center}
+and the prior exact-22 packet has manifest SHA256
+\begin{center}
+\ttfamily\small 7f764510e3215e3d7ef78d16c789d5f899fad98c2e1e04f97063d694c88926b9.
+\end{center}
+Replay \texttt{verify-m25.py} and \texttt{verify-final.py} in the former packet. The latter independently enumerates the full 1176 plane edges, checks every stored witness and recomputes the direction-profile recurrence; it also constructs all 2793 cube lines and verifies the stated lower and upper bounds. Exact result receipts record 58800 plane-witness edge-membership checks and 35568 ordered cube checks. The 104-point witness was discovered by finite bounded local search; only its actual replay is invoked in the proof. This note has no fresh Lean kernel receipt. It addresses finite M04 arithmetic, not a general cubic mixing theorem, an inverse theorem, or an integer progression transfer.
+
+\appendix
+\section{Explicit cube witness}\label{sec:witness}
+A point $(x,y,z)$ is encoded by $49x+7y+z$, with coordinates represented by $0,\dots,6$. For each first coordinate $x$ the following table lists the residual encodings $7y+z$.
+\begin{center}\small
+\begin{tabular}{rl}\toprule$x$&$7y+z$\\\midrule
+0 & 9, 10, 11, 12, 19, 21, 24, 27, 28, 33, 34, 37, 40, 41, 43, 45, 48\\
+1 & 0, 6, 7, 11, 14, 18, 22, 26, 27, 28, 32, 33, 34, 36, 39, 43, 47\\
+2 & 3, 4, 5, 8, 9, 17, 19, 22, 24, 27, 29, 42, 43, 48\\
+3 & 3, 4, 11, 15, 17, 18, 19, 21, 23, 28, 35, 37, 39, 41, 42, 43, 45\\
+4 & 1, 6, 8, 12, 15, 18, 19, 25, 26, 29, 34, 35, 39, 42, 45, 47\\
+5 & 4, 9, 12, 13, 21, 24, 25, 34, 40, 41, 47, 48\\
+6 & 2, 3, 6, 7, 8, 15, 21, 24, 30, 39, 45\\
+\bottomrule\end{tabular}
+\end{center}
+The complete plane witnesses are in the machine-readable companion \texttt{plane-witnesses.json}, encodings $7x+y$; each is cross-bound to the original exact packet's witnessed table.
+
+\begin{thebibliography}{9}
+\bibitem{hilllove} Hill and Love, \emph{Discrete Mathematics} (2003), \href{https://doi.org/10.1016/S0012-365X(02)00812-9}{doi:10.1016/S0012-365X(02)00812-9}. Prior finite-arc context; no new priority claim.
+\bibitem{bouyukliev} I. Bouyukliev et al., \emph{Mathematics} \textbf{8} (2020), article 320, Table 1, \href{https://doi.org/10.3390/math8030320}{doi:10.3390/math8030320}. Prior projective-arc table.
+\end{thebibliography}
+\end{document}

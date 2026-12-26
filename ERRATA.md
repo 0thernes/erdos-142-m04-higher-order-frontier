@@ -8,3 +8,7 @@ The immutable v1.0.0 commit 37f8afa70ebc0f93fa1d171680aac8aa4e2433ce remains the
 | paper/main.tex | 856d2f461946edb5596f8af89cc346d3131ec5e040c96077e1dece24e532ca69 | 6e0e56236d33b7686f1dabdf78b64b32cf33498ef736ed3b715f8d264cdd4b05 |
 
 The exact prior Git LF manifest and Windows CRLF counterpart are preserved, explicitly historical, in history/. They must not be used as current-tree manifests. The new root CHECKSUMS.sha256 covers every tracked payload file except itself using exact staged Git bytes. LF source checkout and binary archive handling are explicit in .gitattributes. Original Lean modules, original monograph sources/PDF/tarball, citation metadata and the original CI steps remain unchanged; the additive proof packet has separate portable checks. This manifest repair does not constitute a fresh semantic replay of Lean, and no new Lean theorem is claimed. The historical release version is not silently reissued.
+
+## Development M04-T5 count clarification
+
+The original independent arithmetic narrative counts 35 exact occupancy sizes. The actual exact-size list has 36 (0 through 23 inclusive,36,39 through49). The additive independent paper review and [replay](proof-packets/m04-f7-line-plane-supersaturation-2026-12-26/final-replay.json) confirm 36. This corrects reporting only, not any occupancy bound. The first review is retained unchanged except LF normalization in its publication copy.

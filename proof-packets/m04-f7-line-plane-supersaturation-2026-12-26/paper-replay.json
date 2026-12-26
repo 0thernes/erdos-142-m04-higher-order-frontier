@@ -1,0 +1,10 @@
+{
+  "tex_rows": 27,
+  "plane_witnesses": 50,
+  "exact_occupancy_sizes": 36,
+  "cube_witness": 104,
+  "cube_upper": 144,
+  "deficit_polynomial_checks": 10,
+  "pdf_pages": 5,
+  "scope": "Exact data binding and rendered text sanity; proof independent review pending."
+}

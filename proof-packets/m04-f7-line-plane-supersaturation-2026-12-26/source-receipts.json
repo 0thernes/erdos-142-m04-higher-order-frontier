@@ -1,0 +1,8 @@
+{
+  "prior_exact22": "7f764510e3215e3d7ef78d16c789d5f899fad98c2e1e04f97063d694c88926b9",
+  "arithmetic_primary": "0fda9024bbd84fe1c3a9467940a007009823a9af9bb42b6e66714e8c348d8f56",
+  "paper_primary": "e8e0fd13cbc610f9ac79e5cc2d934837daa80b468e19e9cf27196587e36ef9d1",
+  "independent_arithmetic": "cc7ee232a43388c94983bffff51756ccc61cd8f71338b2c85d34c017fb70c82c",
+  "independent_paper": "ab254961fc8cd10c432652c48c3021458ce6254602b56315b1d132cee00e7b72",
+  "scope": "Original private manifests verified before copying own public-safe materials; no original private paths, binary Lean artifacts or protected data. Text copies normalized to LF. Paper PDF exact. Independent arithmetic narrative originally miscounts equality sizes as 35; later paper review and exact 36-size receipt correct it."
+}

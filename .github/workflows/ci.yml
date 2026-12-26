@@ -37,6 +37,9 @@ jobs:
       - name: Replay new plane-star analytic development exact controls
         run: python3 -B proof-packets/m04-plane-star-terminal-2026-12-26/verify.py
 
+      - name: Replay exact finite F7 supersaturation and cube bracket
+        run: python3 -B proof-packets/m04-f7-line-plane-supersaturation-2026-12-26/verify.py
+
       - name: Build M04Frontier, VerifyAxioms, and Solution (zero Mathlib, warningAsError=true)
         run: |
           lake build M04Frontier VerifyAxioms Solution
