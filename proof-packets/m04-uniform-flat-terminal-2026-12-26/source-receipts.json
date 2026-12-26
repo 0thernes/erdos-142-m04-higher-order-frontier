@@ -1,0 +1,29 @@
+{
+  "primary_manifest": "1917da2e6721ba359c2db2402d410e5cd6d89848b0d52c95a8029de13c063dac",
+  "independent_manifest": "5d2d173abd0a64233705ae3ef0ba1ce08c614687858439f0b96a16211686847c",
+  "original_primary_sha256": {
+    "paper.log": "daf1ef4ca8e6db62105da66edd953f90b6942075dc65b842bfbff516158ae525",
+    "paper.pdf": "eb3bc49959d31432598df02ece34ff9dd40035f71accb7d522be9c48cb730d91",
+    "paper.tex": "e942b7a4c908b95486b5678b76092d989cf9548dee2199c3de077bb951b84f3f",
+    "README.md": "e78baeadbda33ef8fff4bfcbbd8b729e89c31944983a1c53dee0f655e14b5f6d",
+    "result.json": "748d82dd3143adf577c592ceb741e3ceb42fa372fb25169ae910c96d606c8db8",
+    "verify.py": "7df2c75e1043da6a2b2d83194810df8252ceb27455890552d33b8431f9a3f0db"
+  },
+  "original_independent_sha256": {
+    "README.md": "64c4796969065c195c66fa5f73bd93bedd0d973d25b2757d495feec439a4adc1",
+    "result.json": "056273c2e8f2551ee0d7896f5282ac02e4807dd980c114dbdb6b5742d51204e0",
+    "verify.py": "a8d4a9ab2306e0d14cf72c05d7e88b1f4870c52a56b7aa65c193ba474a509294"
+  },
+  "scope": "Public TeX includes approved coefficient-vector quantifier clarification, separate finite cap review status and author metadata. Original source and paper PDF fingerprints immutable in provenance; no formula changed. Portable independent replay replaces private receipt traversal with authenticated historical metadata.",
+  "public_sha256": {
+    "independent-controls.py": "902d7b83a90fa8722b3889c449affebad8a858c81ec93ff8e3c2e5794e38afe0",
+    "independent-receipt.json": "056273c2e8f2551ee0d7896f5282ac02e4807dd980c114dbdb6b5742d51204e0",
+    "INDEPENDENT-REVIEW.md": "64c4796969065c195c66fa5f73bd93bedd0d973d25b2757d495feec439a4adc1",
+    "paper.pdf": "01eed8d941f9af6ce15ab18c677110c584ea3cf2347b896447956a5d4b16d032",
+    "paper.tex": "3985da36c7e06f09f2e68d3bf446dc131b02bdc2ac616ceedb6ebef39f601a1b",
+    "primary-controls.py": "7df2c75e1043da6a2b2d83194810df8252ceb27455890552d33b8431f9a3f0db",
+    "primary-receipt.json": "748d82dd3143adf577c592ceb741e3ceb42fa372fb25169ae910c96d606c8db8",
+    "README.md": "6053d6150a7dc9ecf20641e5b6089235e6196e68a03d6d63454c4928bb7da65a",
+    "verify.py": "b33f20eedf2a218304defc6c8f4b993c8f0f70198bd8c6634a2533c30543a3d4"
+  }
+}

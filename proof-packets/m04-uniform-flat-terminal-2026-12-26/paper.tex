@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Uniform finite-flat supersaturation transfer for high-polar-rank atoms}
+\author{Alexander Stephen Donahue\\Independent Researcher, Spokane, Washington\\ORCID 0009-0006-8168-9648}
+\date{26 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+A single explicit transfer theorem turns any finite-flat progression-cap bound or convex supersaturation minorant into a high-rank relative-atom terminal criterion. It encompasses four-progressions over $\mathbb F_5$ in quadratic atoms and five-progressions over $\mathbb F_7$ in cubic atoms. Exact flat-to-line incidence factors are proved for all flat dimensions, without assuming uniform contained-line sampling. Conditional numerical examples use the separate three-space upper bounds 48 and 144; the theorem is valid for any authenticated finite cap. No sparse-density increment, polylogarithmic complexity, integer transfer or global asymptotic claim follows.
+\end{abstract}
+\noindent MSC2020: 11B25, 11B30, 05B25.
+\section{Rank assumptions and parameters}
+Let $(p,k,w)=(5,4,4)$ or $(7,5,2)$. Every $k$-subset of a line over $\mathbb F_p$ is a proper $k$-AP and has exactly $w$ ordered proper representations: for $(5,4)$ choose the omitted point and any of four nonzero steps; for $(7,5)$ choose the two omitted consecutive points and either ordering. No such set lies on two different lines. Put $V=\mathbb F_p^n$, $N=p^n$, and let $1\le t\le n$, $q=p^t$. Let $P_{r,i}$ ($1\le i\le d_r$, $1\le r\le r_{\max}$) be polynomials of degree at most $r$, with $r_{\max}=2$ or 3 respectively. Their leading degree-one forms are independent. Set
+\[
+ d=\sum_r d_r,\quad s=\sum_r d_r\left(\binom{r+t}{t}-1\right).
+\]
+For each degree $r\ge2$ present and every nonzero coefficient vector $a\in\mathbb F_p^{d_r}$, including any vector whose resulting leading homogeneous combination is identically zero, require that every phase with that degree-$r$ leading combination, plus arbitrary lower terms, have average phase magnitude at most $\lambda_r$. The stated cutoff excludes vanishing combinations. This is an explicit sufficient rank property: in degree two a joint polar matrix rank $R_2$ gives $\lambda_2\le p^{-R_2/2}$ via one differencing; in general a joint polar multilinear bias $b(T)\le p^{-R_r}$ gives $\lambda_r\le p^{-R_r/2^r}$ via $r$ Cauchy--Schwarz steps. The latter uses $r<p$ so that the usual iterated polar difference is the actual top-degree tensor; bias is nonnegative by averaging the last variable. Missing blocks are vacuous. A value atom $W$ fixes all $d$ polynomial values.
+
+Choose $0<\epsilon<1$ with $(p^{d+2s}-1)\max_{r\ge2}\lambda_r<\epsilon$ (empty maximum zero), and define
+\[
+ m_0=\frac{1-\epsilon}{1+\epsilon},\quad
+ \Delta=p^{s-n}\sum_{j=0}^{t-1}p^j,\quad \mu=m_0-\Delta>0,\quad
+ \sigma_0\ge\sqrt{\frac{4\epsilon}{1-\epsilon}}.
+\]
+The assumptions are on the joint rank/property on the actual ambient $V$, not a claimed consequence of any small-density subset.
+\section{Uniform transfer theorem}
+For each occupancy $j=0,\ldots,q$, let $M_j$ be the minimum count of distinct proper $k$-AP sets in a $j$-point subset of $\mathbb F_p^t$. Let $\phi:[0,q]\to[0,\infty)$ be a nondecreasing convex function with $\phi(j)\le M_j$. We need only a certified minorant; exact $M_j$ values are unnecessary. For relative density $\alpha=|A|/|W|$, define
+\[
+ e(\alpha)=\sigma_0\sqrt{\alpha(1-\alpha)}+\Delta\alpha(1-\alpha),\qquad
+ \rho_0=\max\{0,\alpha-e(\alpha)/\mu\}.
+\]
+\begin{theorem}[Uniform flat terminal]\label{thm:uniform}
+Under the stated assumptions, $W$ is nonempty, and for every $A\subseteq W$,
+\begin{equation}\label{eq:main}
+ \Lambda_k^*(A):=\mathbb E_{x,h}1_{h\ne0}\prod_{j=0}^{k-1}1_A(x+jh)
+ \ge \frac{w(1-\epsilon)\mu}{q(q-1)}p^{-(d+s)}\phi(q\rho_0).
+\end{equation}
+If $B$ is a valid upper bound for $r_k(\mathbb F_p^t)$, $0\le B\le q$, and $\alpha\ge B/q$, let
+\[
+ \gamma=(\alpha-B/q)\mu-e(\alpha)>0.
+\]
+Then the stronger linear-margin estimate
+\begin{equation}\label{eq:margin}
+ \Lambda_k^*(A)>\frac{w(1-\epsilon)}{q-1}p^{-(d+s)}\gamma
+\end{equation}
+holds. For a terminal threshold $a\ge B/q$, it suffices to substitute the constant margin $(a-B/q)\mu-\sigma_0/2-\Delta/4>0$ for $\gamma$ for all $\alpha\ge a$.
+\end{theorem}
+\begin{proof}
+Sample $x$ and $\ell\in\{0,1,2\}$ independent ordered $t$-tuples of directions. Record the common constant of each $P$ and all nonconstant coefficients of $P(x+\sum z_a h_{j,a})$. This has $m=d+\ell s$ entries. For a nonzero Fourier character on the coefficient array, choose its highest active degree $r$. Along the subspace $x=u$, $h_{j,a}=\lambda_{j,a}u$, the resulting degree-$r$ coefficient vector is a collection of bracket polynomials in the $\lambda$ variables. Each nonzero differentiated coefficient is multiplied by a nonzero multinomial coefficient (since $r<p$), and the monomials are distinct across all legs and the common constant. At least one bracket polynomial is nonzero and has each variable degree below $p$, so there is a finite grid assignment with nonzero vector. On every coset of this diagonal subspace translation affects only lower-degree terms. If $r=1$ the phase bias vanishes; otherwise the rank hypothesis gives bias at most $\lambda_r$. Averaging cosets and Fourier inversion gives a probability $p^{-m}(1+\theta)$ for every prescribed array, $|\theta|<\epsilon$. In the all-linear case every nonzero bias vanishes. A polynomial with coordinate degrees below $p$ is constant on $\mathbb F_p^t$ iff every nonconstant coefficient vanishes. Therefore $\tau_\ell$, the probability all shared-origin legs (possibly degenerate) lie in the atom, is $p^{-(d+\ell s)}(1+\theta_\ell)$; $\tau_0=|W|/N>0$.
+
+For $x\in W$, define $Z(x)=p^s$ times the probability of a possibly degenerate contained leg at $x$. Conditional independence at fixed $x$ gives $\mathbb E_W Z=(1+\theta_1)/(1+\theta_0)\ge m_0$ and $\mathbb E_W(Z-1)^2\le4\epsilon/(1-\epsilon)$. Let $z(x)$ be the analogous normalized count of dependent tuples. The union bound for failure of independence at the $(j+1)$st draw gives $0\le z\le\Delta$. Write $Y=Z-z$; then $\mathbb E_WY\ge\mu$. The Cauchy--Schwarz covariance estimate and the range bound on $z$ give $|\operatorname{Cov}_W(1_A,Y)|\le e(\alpha)$, including endpoint densities where covariance vanishes. Indeed conditional means of $z$ on $A$ and its complement differ by at most $\Delta$. Thus the uniform mean fraction of $A$ inside contained injective flats is $\rho=\mathbb E_W(1_AY)/\mathbb E_WY\ge\rho_0$. For this identity, each flat contributes $q$ possible origins and exactly $G_t=\prod_{j=0}^{t-1}(q-p^j)$ ordered bases per origin; their count equals $|W|N^t p^{-s}\mathbb E_WY/(qG_t)$.
+
+By convexity and monotonicity, the mean number of distinct proper AP sets per contained flat is at least $\phi(q\rho)\ge\phi(q\rho_0)$. Every proper AP uniquely spans an affine line. The number of ambient $t$-flats containing any such line equals the Gaussian binomial ${n-1\brack t-1}_p$, bounded by $(N/p)^{t-1}/G_{t-1}$, where $G_{t-1}=\prod_{j=0}^{t-2}(p^{t-1}-p^j)$ (empty product one). Therefore, summing ordered APs over contained flats and dividing by this upper multiplicity and $N^2$ yields
+\[
+ \Lambda_k^*(A)\ge \frac{w p^{t-1}G_{t-1}}{qG_t}\frac{|W|}{N}p^{-s}\mathbb E_WY\,\phi(q\rho_0).
+\]
+The exact identity $G_t=(q-1)p^{t-1}G_{t-1}$ reduces this to \eqref{eq:main}. No claim on the distribution of lines of a random contained flat is made.
+
+For the capacity-bound form, each flat contains at least $|A\cap F|-B$ distinct AP sets: removing one point per distinct AP set leaves an AP-free subset. Negative lower values are harmless. The summed excess is $|W|N^t p^{-s}\mathbb E_W[(1_A-B/q)Y]/G_t$. The expectation is at least $\gamma>0$. Counting at least $w$ ordered representations per distinct set and dividing by the same upper multiplicity proves \eqref{eq:margin}, strictly since $|W|/N>p^{-d}(1-\epsilon)$. Replacing $e(\alpha)$ by $\sigma_0/2+\Delta/4$ gives the uniform threshold. \end{proof}
+\section{Three-flat applications with explicit conditional constants}
+\paragraph{M03, $p=5,t=3$.} Suppose a valid finite upper cap $r_4(\mathbb F_5^3)\le48$ is supplied (the separate incidence certificate has now passed independent mathematical review; the application explicitly assumes that finite bound). Then $q=125$, $s=3d_1+9d_2$. Take $R_2\ge2(d+2s+8)$ in the joint polar matrix rank, $n\ge s+8$, $\epsilon=5^{-8}$, $\sigma_0=1/300$, $\Delta=31/5^8$ (upper bound). The exact positive constant margin at $a=193/500=0.386$ is
+\[
+ \gamma=\frac{71714441407}{228882421875000},\qquad
+ \Lambda_4^*(A)>\frac{1167224248340332}{115484294891357421875}5^{-(d+s)}.
+\]
+This is a high-rank relative terminal just above the upper-cap fraction $48/125$, not proof of exact extremal 48. The earlier exact plane criterion of density $221/500$ has a smaller rank dimension budget and remains separately valid.
+
+\paragraph{M04, $p=7,t=3$.} Suppose the finite upper bound $r_5(\mathbb F_7^3)\le144$ is supplied. It follows from a separate affine-plane second-moment certificate (independently reviewed finite bound). Now $q=343$, $s=3d_1+9d_2+19d_3$. Assume joint polar bias exponents $R_r\ge2^r(d+2s+7)$, $n\ge s+6$, $\epsilon=7^{-7}$, $\sigma_0=1/450$, $\Delta=57/7^6$ (upper bound). At $a=211/500=0.422$,
+\[
+ \gamma=\frac{14081982671471}{14954836915443600},\qquad
+ \Lambda_5^*(A)>\frac{101728983975689213}{18473926886782753012200}7^{-(d+s)}.
+\]
+This is just above the upper-cap fraction $144/343$, not a proof of exact cap 144. The earlier exact plane 22 and relative .46 terminal have their own weaker rank-scale hypotheses.
+
+All numerical margins use exact rational arithmetic in the accompanying checker. The general theorem applies also to any independently proved convex minorant, including non-exact bounds. The approach extends finite certificates to relative high-rank atoms at a density above the finite cap fraction, increasing the rank budget as $t$ grows. It provides no new bound on the amount of rank one can afford in a sparse-density iteration, no transfer to integer intervals, and no unconditional global $r_k$ improvement. The source is a unified analytic development from the independently reviewed M03 and M04 plane-star packets; priority or peer-review status is not claimed. No Lean claim.
+\end{document}

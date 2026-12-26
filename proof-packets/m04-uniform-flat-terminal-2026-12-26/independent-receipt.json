@@ -1,0 +1,30 @@
+{
+  "status": "PASS with coefficient-vector quantifier clarification",
+  "pins": {
+    "Dot-M03-M04-UniformFlatTerminalBridge-2026-12-26": "1917da2e6721ba359c2db2402d410e5cd6d89848b0d52c95a8029de13c063dac",
+    "Dot-M03-F5ThreeSpaceIncidence-2026-12-26": "5a4cd424f788800a0d158f6895b80e1638723f9ca1d26e8f7422d90ebc8f5269",
+    "Dot-M03-F5ThreeSpaceIncidence-IndependentReview-2026-12-26": "14e3716d794eb34da35c6517789d4a4f8b595c57e6cfb844db3437d6fea8346d",
+    "Dot-M04-F7-LinePlaneSupersaturation-2026-12-26": "0fda9024bbd84fe1c3a9467940a007009823a9af9bb42b6e66714e8c348d8f56",
+    "Dot-M04-F7-LinePlaneSupersaturation-IndependentReview-2026-12-26": "cc7ee232a43388c94983bffff51756ccc61cd8f71338b2c85d34c017fb70c82c",
+    "Dot-M04-PlaneStarTerminal-2026-12-26": "b1fb77a4caa91ba85c948e13cdba3b1c7ee022477b000552a6ac7f1d959fd454",
+    "Dot-M04-PlaneStarTerminal-IndependentReview-2026-12-26": "17635dc9e637494cccc87cd7b59165b56a615959201ea215d9942b9b738976ef"
+  },
+  "authenticated_members": 48,
+  "primary_exact_replay": "PASS",
+  "Gaussian_recurrence_checks": 210,
+  "actual_line_plane_incidence_controls": 3568,
+  "actual_A_W_incidence_controls": 24,
+  "signed_moment_corner_controls": 16,
+  "exact_margins": [
+    [
+      "71714441407/228882421875000",
+      "1167224248340332/115484294891357421875"
+    ],
+    [
+      "14081982671471/14954836915443600",
+      "101728983975689213/18473926886782753012200"
+    ]
+  ],
+  "dependency_countermodel_controls": 625,
+  "scope": "All finite-flat analytic statements with every nonzero same-degree coefficient vector (even if resulting leading form vanishes), explicit rank and dimension; numeric examples separate cap upper only; no global or fresh Lean."
+}

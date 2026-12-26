@@ -9,3 +9,7 @@ proof-packets/m04-plane-star-terminal-2026-12-26/paper.pdf binary
 
 # Preserve exact reviewed finite supersaturation paper in binary patches.
 proof-packets/m04-f7-line-plane-supersaturation-2026-12-26/paper.pdf binary
+
+# Preserve exact independently reviewed finite-incidence and uniform terminal source bytes.
+proof-packets/m04-uniform-flat-terminal-2026-12-26/** -text whitespace=cr-at-eol,-blank-at-eof,-blank-at-eol
+proof-packets/m04-uniform-flat-terminal-2026-12-26/paper.pdf binary

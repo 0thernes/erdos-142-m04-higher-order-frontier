@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "p": 5,
+      "t": 3,
+      "cap": 48,
+      "alpha": "193/500",
+      "epsilon": "1/390625",
+      "Delta": "31/390625",
+      "mu": "76287695297/76294140625",
+      "sigma_upper": "1/300",
+      "gamma": "71714441407/228882421875000",
+      "ordered_AP_coefficient": "1167224248340332/115484294891357421875",
+      "scope": "conditional on reviewed finite cap upper, high rank and dimension"
+    },
+    {
+      "p": 7,
+      "t": 3,
+      "cap": 144,
+      "alpha": "211/500",
+      "epsilon": "1/823543",
+      "Delta": "57/117649",
+      "mu": "48420975375/48444564028",
+      "sigma_upper": "1/450",
+      "gamma": "14081982671471/14954836915443600",
+      "ordered_AP_coefficient": "101728983975689213/18473926886782753012200",
+      "scope": "conditional on reviewed finite cap upper, high rank and dimension"
+    }
+  ],
+  "multiplicity_identity_controls": 84,
+  "scope": "analytic conditional flat terminal; no global claim"
+}
