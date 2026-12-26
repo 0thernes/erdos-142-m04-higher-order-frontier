@@ -34,6 +34,9 @@ jobs:
       - name: Replay scoped analytic M04 proof-packet exact controls
         run: python3 -B proof-packets/m04-cubic-terminal-quadratic-spread-obstruction-2026-12-26/verify.py
 
+      - name: Replay new plane-star analytic development exact controls
+        run: python3 -B proof-packets/m04-plane-star-terminal-2026-12-26/verify.py
+
       - name: Build M04Frontier, VerifyAxioms, and Solution (zero Mathlib, warningAsError=true)
         run: |
           lake build M04Frontier VerifyAxioms Solution

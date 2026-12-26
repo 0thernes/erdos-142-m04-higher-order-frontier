@@ -65,3 +65,8 @@
 | M04-T2 | Vanishing balanced U3 and bounded quadratic spread need not guarantee any universal fixed fraction of independent-density 5-AP mixing | Explicit cubic block union, exact scalar ratio77/81, tensor ratio(77/81)^m; uniform on every nonempty ≤r quadratic fiber, even r≤L/32 for fixed m. Limiting density depends on m. Not AP-free or a disproof of density-dependent bounds/cubic-aware counting. |
 
 Both are scoped analytical results, not formalized Lean declarations. W04/W05/W07/W08 actual inverse/increment/rank survival interfaces and OP-15 integer nil-Bohr transfer remain unproved here. No new asymptotic or global closure. The prior "worldwide-open" and historical formalization language above is the v1.0.0 release account, not a fresh global literature-ranking claim.
+
+
+## M04-T3 and M04-T4 (new analytic development)
+
+[Full proof and independent review](proof-packets/m04-plane-star-terminal-2026-12-26/README.md). T3: same rank budget as T1, relative density >=7/12 and ambient proper AP probability >3810964973/5190791529000 times 7^(-d-s1). T4: stronger joint degree-r polar rank >=2^r(d+2s2+5), s2=2d1+5d2+9d3, independent leading linears, n>=s2+4, density>=23/50 gives proper probability >1488136828093/448671256600644000 times 7^(-d-s2); n>=s2+3 at density>=47/100 also suffices. Actual cap22 elementary affine proof. Both finite-field, analytic and independently reviewed, not new Lean. No arbitrary inverse-output rank or low-density iteration. OP-15 and global r5 remain separate.
